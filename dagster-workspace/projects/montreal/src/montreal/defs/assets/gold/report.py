@@ -82,7 +82,7 @@ def build_map_html(hexes: pd.DataFrame, boundaries: pd.DataFrame) -> str:
     cents = hexes["geometry"].map(lambda p: p.centroid)
     fmap = folium.Map(
         location=[cents.map(lambda p: p.y).mean(), cents.map(lambda p: p.x).mean()],
-        zoom_start=11, tiles="cartodbpositron",
+        zoom_start=11, tiles="OpenStreetMap",
     )
     COLORMAP.add_to(fmap)
 
